@@ -11,7 +11,7 @@ public class WireTypeRegistry {
     private static final Map<ResourceLocation, IWireType> registeredTypes = new HashMap<>();
 
     public static IWireType register(String modid, String name, Function<ResourceLocation, IWireType> type) {
-        ResourceLocation location = new ResourceLocation(modid, name);
+        ResourceLocation location = ResourceLocation.fromNamespaceAndPath(modid, name);
         if (registeredTypes.containsKey(location)) {
             throw new IllegalArgumentException("A wire with ID '" + location.toString() + "' is already registered.");
         }

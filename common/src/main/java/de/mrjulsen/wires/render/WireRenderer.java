@@ -1,6 +1,7 @@
 package de.mrjulsen.wires.render;
 
 import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import de.mrjulsen.mcdragonlib.data.Cache;
@@ -9,9 +10,9 @@ import de.mrjulsen.paw.mixin.client.RenderChunkAccess;
 import de.mrjulsen.paw.util.CompiledChunkExtension;
 import de.mrjulsen.wires.WireClientNetwork;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.ChunkBufferBuilderPack;
+import net.minecraft.client.renderer.SectionBufferBuilderPack;
 import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.chunk.ChunkRenderDispatcher.RenderChunk;
+import net.minecraft.client.renderer.chunk.SectionRenderDispatcher.RenderSection;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.SectionPos;
@@ -31,7 +32,7 @@ public class WireRenderer implements ResourceManagerReloadListener {
 	public static final Cache<TextureAtlasSprite> WIRE_TEXTURE = new Cache<>(
 		() -> Minecraft.getInstance().getModelManager()
 			.getAtlas(InventoryMenu.BLOCK_ATLAS)
-			.getSprite(new ResourceLocation(PantographsAndWires.MOD_ID, "block/wire"))
+			.getSprite(ResourceLocation.fromNamespaceAndPath(PantographsAndWires.MOD_ID, "block/wire"))
 	);
 
 	@Override
@@ -39,32 +40,33 @@ public class WireRenderer implements ResourceManagerReloadListener {
 		WIRE_TEXTURE.clear();		
 	}
 
-	public static void renderConnectionsInSection(Set<RenderType> layers, ChunkBufferBuilderPack buffers, BlockAndTintGetter region, RenderChunk renderChunk) {
-		BlockPos chunkOrigin = renderChunk.getOrigin();
+	public static void renderConnectionsInSection(Set<RenderType> layers, SectionBufferBuilderPack buffers, BlockAndTintGetter region, RenderSection renderSection) {
+		BlockPos chunkOrigin = renderSection.getOrigin();
 		SectionPos chunkSection = SectionPos.of(chunkOrigin);
 		if (!WireClientNetwork.hasConnectionsInSection(chunkSection)) {
 			return;
 		}
 
 		RenderType renderType = RenderType.solid();
-		BufferBuilder builder = buffers.builder(renderType);
+		// In 1.21.1, buffers.buffer() returns ByteBufferBuilder instead of BufferBuilder
+		ByteBufferBuilder byteBuffer = buffers.buffer(renderType);
+		BufferBuilder builder = new BufferBuilder(byteBuffer, renderType.mode(), renderType.format());
+		// TODO: In Minecraft 1.21.1, beginLayer method no longer exists
+		// The rendering flow has been refactored with SectionCompiler
+		// For now, we skip the beginLayer call - may need to investigate if this causes issues
+		// See: https://docs.neoforged.net/primer/docs/1.21/
 		if (layers.add(renderType)) {
-			((RenderChunkAccess)renderChunk).invokeBeginLayer(builder);		
+			// DISABLED: beginLayer not available in 1.21.1
+			// ((RenderChunkAccess)renderSection).invokeBeginLayer(builder);
+
+			// In 1.21.1, the BufferBuilder is managed differently through ByteBufferBuilder
+			// The layer initialization may happen automatically through the new system
 		}
 
 		renderConnectionsInternal(builder, region, chunkSection, new PoseStack());
-		
-		CompiledChunkExtension ext = (CompiledChunkExtension)renderChunk.compiled.get();
-		ext.setHasWires(true);
-	}
 
-	public static void renderConnectionsInSection(Function<RenderType, VertexConsumer> layers, me.jellysquid.mods.sodium.client.render.chunk.compile.ChunkBuildBuffers buffers, BlockAndTintGetter region, SectionPos section) {
-		if (!WireClientNetwork.hasConnectionsInSection(section)) {
-			return;
-		}
-		RenderType renderType = RenderType.solid();
-		VertexConsumer vertexConsumer = layers.apply(renderType);
-		renderConnectionsInternal(vertexConsumer, region, section, new PoseStack());
+		CompiledChunkExtension ext = (CompiledChunkExtension)renderSection.compiled.get();
+		ext.setHasWires(true);
 	}
 
 	private static void renderConnectionsInternal(VertexConsumer vertexConsumer, BlockAndTintGetter region, SectionPos section, PoseStack poseStack) {

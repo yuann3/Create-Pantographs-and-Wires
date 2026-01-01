@@ -11,9 +11,9 @@ import org.joml.Vector3f;
 
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
-import com.simibubi.create.foundation.utility.AnimationTickHolder;
-import com.simibubi.create.foundation.utility.animation.LerpedFloat;
-import com.simibubi.create.foundation.utility.animation.LerpedFloat.Chaser;
+import net.createmod.catnip.animation.AnimationTickHolder;
+import net.createmod.catnip.animation.LerpedFloat;
+import net.createmod.catnip.animation.LerpedFloat.Chaser;
 
 import de.mrjulsen.paw.util.Const;
 import de.mrjulsen.wires.WireNetwork;
@@ -26,12 +26,12 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import software.bernie.geckolib.animatable.GeoBlockEntity;
-import software.bernie.geckolib.core.animatable.instance.AnimatableInstanceCache;
-import software.bernie.geckolib.core.animation.AnimationController;
-import software.bernie.geckolib.core.animation.RawAnimation;
-import software.bernie.geckolib.core.molang.MolangParser;
-import software.bernie.geckolib.core.object.PlayState;
-import software.bernie.geckolib.core.animation.AnimatableManager.ControllerRegistrar;
+import software.bernie.geckolib.animatable.instance.AnimatableInstanceCache;
+import software.bernie.geckolib.animation.AnimationController;
+import software.bernie.geckolib.animation.RawAnimation;
+import software.bernie.geckolib.animation.AnimatableManager.ControllerRegistrar;
+import software.bernie.geckolib.animation.PlayState;
+import software.bernie.geckolib.loading.math.MathParser;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 public class PantographBlockEntity extends SmartBlockEntity implements GeoBlockEntity  {
@@ -197,15 +197,15 @@ public class PantographBlockEntity extends SmartBlockEntity implements GeoBlockE
     }
     
     public void applyMolangVariables() {
-        MolangParser.INSTANCE.setValue("query.height_percentage", () -> {
+        MathParser.setVariable("query.height_percentage", () -> {
             double p = 1D / DELTA_HEIGHT * animationTransition.getValue(AnimationTickHolder.getPartialTicks(level));
             return p;
         });
-        MolangParser.INSTANCE.setValue("query.func", () -> {            
-            double p = MolangParser.INSTANCE.getVariable("query.height_percentage").get();
+        MathParser.setVariable("query.func", () -> {
+            double p = MathParser.getVariable("query.height_percentage").get();
             return getArmAngle(p);
         });
-        MolangParser.INSTANCE.setMemoizedValue("query.head_rotation", () -> {
+        MathParser.setVariable("query.head_rotation", () -> {
             return 0;//calculateWireContactSlope(currentPos, upVec, rightVec);
         });
     } 

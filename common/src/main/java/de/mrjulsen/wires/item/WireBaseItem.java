@@ -8,8 +8,10 @@ import de.mrjulsen.wires.WireNetwork;
 import de.mrjulsen.mcdragonlib.util.TextUtils;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -56,7 +58,7 @@ public class WireBaseItem extends Item {
 
         if (state.getBlock() instanceof IWireConnector wc && getWireType().isValidConnector(level, pos, wc) && wc.canConnectWire(level, pos, state)) {
             if (!level.isClientSide) {
-                CompoundTag compound = context.getItemInHand().getOrCreateTag();
+                CompoundTag compound = context.getItemInHand().getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
                 if (!compound.contains(NBT_POINT_A)) {
                     Utils.putNbtBlockPos(compound, NBT_POINT_A, pos);
                     wc.onPlaceWireOn(level, pos, state, player, context, compound, 1);
@@ -87,7 +89,7 @@ public class WireBaseItem extends Item {
                             player.displayClientMessage(TextUtils.translate("item." + PantographsAndWires.MOD_ID + ".wire.connection_already_exists").withStyle(ChatFormatting.RED), true);
                         }
                     }
-                    context.getItemInHand().setTag(new CompoundTag());
+                    context.getItemInHand().set(DataComponents.CUSTOM_DATA, CustomData.of(new CompoundTag()));
                 }
             }
             return InteractionResult.SUCCESS;
@@ -103,10 +105,11 @@ public class WireBaseItem extends Item {
      * @return The text component which is displayed in the HUD
      */
     public Component createHudInfoText(ItemStack stack, Player player, HitResult hit) {
-        if (!stack.hasTag()) {
+        CustomData customData = stack.get(DataComponents.CUSTOM_DATA);
+        if (customData == null || customData.isEmpty()) {
             return null;
         }
-        BlockPos pos = Utils.getNbtBlockPos(stack.getOrCreateTag(), NBT_POINT_A);
+        BlockPos pos = Utils.getNbtBlockPos(customData.copyTag(), NBT_POINT_A);
         int maxLength = getWireType().getMaxLength();
         int distance;
         if (hit instanceof BlockHitResult r) {            

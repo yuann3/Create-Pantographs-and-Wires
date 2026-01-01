@@ -68,7 +68,7 @@ public class WireConnection {
     }
 
     public static Optional<WireConnection> fromNbt(CompoundTag nbt) {
-        ResourceLocation wireTypeId = new ResourceLocation(nbt.getString(NBT_WIRE_TYPE));
+        ResourceLocation wireTypeId = ResourceLocation.parse(nbt.getString(NBT_WIRE_TYPE));
         if (WireTypeRegistry.has(wireTypeId)) {
             return Optional.of(new WireConnection(
                 nbt.getUUID(NBT_ID),

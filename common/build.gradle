@@ -17,6 +17,10 @@ dependencies {
     modCompileOnly("com.tterrag.registrate:Registrate:${rootProject.registrate_neoforge_version}")
     modCompileOnly("software.bernie.geckolib:geckolib-neoforge-${rootProject.geckolib_minecraft_version}:${rootProject.geckolib_neoforge_version}")
 
+    // Mixin dependencies
+    compileOnly("net.fabricmc:sponge-mixin:0.15.2+mixin.0.8.7")
+    annotationProcessor("net.fabricmc:sponge-mixin:0.15.2+mixin.0.8.7")
+
     // Annotations
     compileOnly("org.jetbrains:annotations:24.0.0")
     compileOnly("com.google.code.findbugs:jsr305:3.0.2")

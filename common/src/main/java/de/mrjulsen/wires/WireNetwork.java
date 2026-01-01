@@ -112,7 +112,7 @@ public final class WireNetwork {
             if (outFile.exists()) {
                 Files.copy(outFile, tempFile);
             }
-            NbtIo.writeCompressed(nbt, outFile);
+            NbtIo.writeCompressed(nbt, outFile.toPath());
             PantographsAndWires.LOGGER.debug("Saved wire network data.");
             if (tempFile.exists()) {
                 tempFile.delete();
@@ -147,7 +147,7 @@ public final class WireNetwork {
     }
 
     private static void loadInternal(File file) throws Exception{
-        CompoundTag nbt = NbtIo.readCompressed(file);
+        CompoundTag nbt = NbtIo.readCompressed(file.toPath(), net.minecraft.nbt.NbtAccounter.unlimitedHeap());
         nbt.getList(NBT_CONNECTIONS, Tag.TAG_COMPOUND).stream().map(x -> WireConnection.fromNbt((CompoundTag)x)).forEach(x -> {
             if (x.isPresent()) {
                 setWireConnection(null, x.get());

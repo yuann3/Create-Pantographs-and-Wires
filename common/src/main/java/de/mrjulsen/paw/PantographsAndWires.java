@@ -5,7 +5,6 @@ import com.simibubi.create.foundation.data.CreateRegistrate;
 import com.simibubi.create.foundation.item.ItemDescription;
 import com.simibubi.create.foundation.item.KineticStats;
 import com.simibubi.create.foundation.item.TooltipModifier;
-import com.simibubi.create.foundation.item.TooltipHelper.Palette;
 
 import de.mrjulsen.paw.event.ModClientEvents;
 import de.mrjulsen.paw.event.ModCommonEvents;
@@ -15,9 +14,9 @@ import de.mrjulsen.paw.registry.ModCreativeModeTab;
 import de.mrjulsen.paw.registry.ModItems;
 import de.mrjulsen.paw.registry.ModNetworkAccessor;
 import de.mrjulsen.paw.registry.ModWireRegistry;
-import de.mrjulsen.mcdragonlib.net.NetworkManagerBase;
+import de.mrjulsen.mcdragonlib.net.DLNetworkManager;
 import dev.architectury.platform.Platform;
-import net.fabricmc.api.EnvType;
+import dev.architectury.utils.Env;
 import software.bernie.geckolib.GeckoLib;
 import java.util.List;
 import org.slf4j.Logger;
@@ -32,12 +31,12 @@ public final class PantographsAndWires {
 
     static {
 		REGISTRATE.setTooltipModifierFactory(item -> {
-			return new ItemDescription.Modifier(item, Palette.STANDARD_CREATE)
+			return new ItemDescription.Modifier(item)
 				.andThen(TooltipModifier.mapNull(KineticStats.create(item)));
 		});
 	}
     
-    private static NetworkManagerBase cmrNet;
+    private static DLNetworkManager cmrNet;
 
     
 
@@ -55,17 +54,17 @@ public final class PantographsAndWires {
 
         CrossPlatform.registerConfig();
         ModCommonEvents.init();
-        if (Platform.getEnv() == EnvType.CLIENT) {
+        if (Platform.getEnvironment() == Env.CLIENT) {
             ModClientEvents.init();
         }
         
-        cmrNet = new NetworkManagerBase(MOD_ID, "paw_network", List.of(
+        cmrNet = new NetworkManager(MOD_ID, "paw_network", List.of(
             // cts
             // stc
         ));
     }
 
-    public static NetworkManagerBase net() {
+    public static DLNetworkManager net() {
         return cmrNet;
     }
 
@@ -75,13 +74,5 @@ public final class PantographsAndWires {
 
     public static boolean isEmbeddiumLoaded() {
         return Platform.isModLoaded("embeddium");
-    }
-
-    public static boolean isSodiumLoaded() {
-        return Platform.isFabric() && Platform.isModLoaded("sodium");
-    }
-
-    public static boolean isIndiumLoaded() {
-        return Platform.isFabric() && Platform.isModLoaded("indium");
     }
 }

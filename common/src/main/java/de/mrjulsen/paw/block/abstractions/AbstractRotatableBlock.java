@@ -8,8 +8,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import de.mrjulsen.paw.util.Const;
 import de.mrjulsen.paw.util.ModMath;
 import de.mrjulsen.mcdragonlib.util.MathUtils;
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Direction.Axis;
@@ -64,7 +62,6 @@ public abstract class AbstractRotatableBlock extends Block implements IRotatable
         );
     }
 
-    @Environment(EnvType.CLIENT)
     @Override
     public BlockHitResult checkClickedFace(Level level, Player player, BlockHitResult hit) {
         BlockPos pos = hit.getBlockPos();

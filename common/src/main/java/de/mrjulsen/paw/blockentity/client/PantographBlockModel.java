@@ -3,21 +3,15 @@ package de.mrjulsen.paw.blockentity.client;
 import de.mrjulsen.paw.PantographsAndWires;
 import de.mrjulsen.paw.blockentity.PantographBlockEntity;
 import net.minecraft.resources.ResourceLocation;
-import software.bernie.geckolib.core.molang.MolangParser;
+import software.bernie.geckolib.loading.math.MathParser;
 import software.bernie.geckolib.model.GeoModel;
 
 public class PantographBlockModel extends GeoModel<PantographBlockEntity> {
 
-    public PantographBlockModel() {        
-        MolangParser.INSTANCE.setMemoizedValue("query.func_start", () -> {
-            return PantographBlockEntity.START_ANGLE;
-        });
-        MolangParser.INSTANCE.setMemoizedValue("query.func2", () -> {
-            return PantographBlockEntity.BASE_ANGLE;
-        });
-        MolangParser.INSTANCE.setMemoizedValue("query.max_height", () -> {
-            return PantographBlockEntity.DELTA_HEIGHT_PIXELS;
-        });
+    public PantographBlockModel() {
+        MathParser.setVariable("query.func_start", () -> PantographBlockEntity.START_ANGLE);
+        MathParser.setVariable("query.func2", () -> PantographBlockEntity.BASE_ANGLE);
+        MathParser.setVariable("query.max_height", () -> PantographBlockEntity.DELTA_HEIGHT_PIXELS);
     }
 
     @Override

@@ -72,7 +72,7 @@ public class WireConnectionSyncData {
             Utils.getNbtBlockPos(nbt, NBT_BLOCK_END), 
             Utils.getNbtVec3(nbt, NBT_START), 
             Utils.getNbtVec3(nbt, NBT_END), 
-            new ResourceLocation(nbt.getString(NBT_WIRE_TYPE)), 
+            ResourceLocation.parse(nbt.getString(NBT_WIRE_TYPE)), 
             nbt.getCompound(NBT_CONNECTOR_A_DATA), 
             nbt.getCompound(NBT_CONNECTOR_B_DATA),
             nbt.getCompound(NBT_CREATION_DATA),

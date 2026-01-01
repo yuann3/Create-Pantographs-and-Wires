@@ -21,9 +21,6 @@ public class MixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        if (mixinClassName.contains("sodium")) {
-            return Platform.isFabric() && Platform.isModLoaded("sodium");
-        }
         return true;
     }
 
