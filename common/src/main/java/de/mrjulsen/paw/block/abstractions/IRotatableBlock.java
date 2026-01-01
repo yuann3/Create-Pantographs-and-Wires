@@ -1,6 +1,6 @@
 package de.mrjulsen.paw.block.abstractions;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import de.mrjulsen.paw.data.BlockModificationData;
 import net.fabricmc.api.EnvType;

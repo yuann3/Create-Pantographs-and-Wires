@@ -24,21 +24,21 @@ subprojects {
 
     repositories {
         maven { url = "file://${System.getProperty('user.home')}/.m2/github/modsrepo/maven" } // Local
+        maven { url = "https://maven.neoforged.net/releases/" } // NeoForge
         maven { url = "https://raw.githubusercontent.com/MisterJulsen/modsrepo/main/maven" } // DragonLib
         maven { url = "https://raw.githubusercontent.com/Fuzss/modresources/main/maven/" } // Forge Config API
         maven { url = "https://maven.parchmentmc.org" } // ParchmentMC
         maven { url = "https://maven.terraformersmc.com/" } // ModMenu
-        maven { url = "https://maven.tterrag.com/" } // Flywheel        
+        maven { url = "https://maven.tterrag.com/" } // Flywheel, Registrate
         maven { url = "https://maven.shedaniel.me/" } // Cloth Config, REI
         maven { url = "https://maven.blamejared.com/" } // JEI
         maven { url = "https://maven.quiltmc.org/repository/release" } // Quilt Mappings
-        maven { url = "https://api.modrinth.com/maven" } // LazyDFU
-        maven { url = "https://mvn.devos.one/snapshots/" } // Create, Porting Lib, Forge Tags, Milk Lib, Registrate
+        maven { url = "https://api.modrinth.com/maven" } // Modrinth mods
+        maven { url = "https://mvn.devos.one/snapshots/" } // Create, Porting Lib, Registrate
         maven { url = "https://maven.jamieswhiteshirt.com/libs-release" } // Reach Entity Attributes
         maven { url = "https://jitpack.io/" } // Mixin Extras, Fabric ASM
-        maven { url = "https://maven.tterrag.com/" } // Flywheel
-        maven { url = "https://maven.blamejared.com" } // Embeddium
-        maven { url = "https://api.modrinth.com/maven" } // Modrinth
+        maven { url = "https://maven.createmod.net" } // Create mod
+        maven { url = "https://maven.ithundxr.dev/snapshots" } // Registrate for Create
         maven { url = "https://cursemaven.com"
             content {
                 includeGroup "curse.maven"
@@ -48,12 +48,10 @@ subprojects {
             name = 'GeckoLib'
             url 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/'
             content {
-                    includeGroupByRegex("software\\.bernie.*")
-                    includeGroup("com.eliotlash.mclib")
+                includeGroupByRegex("software\\.bernie.*")
+                includeGroup("com.eliotlash.mclib")
             }
         }
-
-
     }
 
     dependencies {
@@ -80,19 +78,18 @@ subprojects {
             "discord": rootProject.discord,
             "next_unsupported_minecraft_version": rootProject.next_unsupported_minecraft_version,
             "dragonlib_version": "$rootProject.minecraft_version-$rootProject.dragonlib_version",
-            "forge_dependency_version": rootProject.forge_dependency_version,
-            "forge_loader_version": rootProject.forge_loader_version,
+            "neoforge_loader_version": rootProject.neoforge_loader_version,
             "fabric_loader_version": rootProject.fabric_loader_version,
             "java_version": rootProject.java_version,
             "maven_group": rootProject.maven_group,
-            "create_forge_version": rootProject.create_forge_version,
+            "create_neoforge_version": rootProject.create_neoforge_version,
             "create_fabric_version": rootProject.create_fabric_version,
             "main_class_name": rootProject.main_class_name,
             "geckolib_minecraft_version": rootProject.geckolib_minecraft_version,
             "geckolib_fabric_version": rootProject.geckolib_fabric_version,
-            "geckolib_forge_version": rootProject.geckolib_forge_version
+            "geckolib_neoforge_version": rootProject.geckolib_neoforge_version
         ]
-        filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/mods.toml', 'pantographsandwires.mixins.json']) {
+        filesMatching(['pack.mcmeta', 'fabric.mod.json', 'META-INF/neoforge.mods.toml', 'pantographsandwires.mixins.json']) {
             expand expandProps
         }
         inputs.properties(expandProps)
@@ -103,19 +100,19 @@ subprojects {
         withSourcesJar()
         withJavadocJar()
 
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
 
     tasks.withType(JavaCompile).configureEach {
-        it.options.release = 17
+        it.options.release = 21
     }
 
     // Configure Maven publishing.
     publishing {
         publications {
             mavenJava(MavenPublication) {
-                artifactId = rootProject.archives_name + "-" + project.name             
+                artifactId = rootProject.archives_name + "-" + project.name
                 from components.java
             }
         }

@@ -1,4 +1,4 @@
-package de.mrjulsen.paw.forge.client.model.loaders;
+package de.mrjulsen.paw.neoforge.client.model.loaders;
 
 import com.google.common.collect.Maps;
 import com.google.gson.JsonDeserializationContext;
@@ -6,10 +6,10 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 
-import de.mrjulsen.paw.forge.client.model.loaders.MultipartObjModel.ModelGroup;
-import de.mrjulsen.paw.forge.client.model.loaders.MultipartObjModel.ModelObject;
-import de.mrjulsen.paw.forge.client.model.loaders.MultipartObjModel.ModelSettings;
-import de.mrjulsen.paw.forge.client.model.loaders.MultipartObjModel.SubModelSettings;
+import de.mrjulsen.paw.neoforge.client.model.loaders.MultipartObjModel.ModelGroup;
+import de.mrjulsen.paw.neoforge.client.model.loaders.MultipartObjModel.ModelObject;
+import de.mrjulsen.paw.neoforge.client.model.loaders.MultipartObjModel.ModelSettings;
+import de.mrjulsen.paw.neoforge.client.model.loaders.MultipartObjModel.SubModelSettings;
 import de.mrjulsen.mcdragonlib.DragonLib;
 import de.mrjulsen.paw.PantographsAndWires;
 import net.minecraft.client.Minecraft;
@@ -18,9 +18,9 @@ import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.minecraft.util.GsonHelper;
-import net.minecraftforge.client.model.geometry.IGeometryLoader;
-import net.minecraftforge.client.model.obj.ObjMaterialLibrary;
-import net.minecraftforge.client.model.obj.ObjTokenizer;
+import net.neoforged.neoforge.client.model.geometry.IGeometryLoader;
+import net.neoforged.neoforge.client.model.obj.ObjMaterialLibrary;
+import net.neoforged.neoforge.client.model.obj.ObjTokenizer;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -39,7 +39,7 @@ import java.util.Map;
  */
 public class MultipartObjLoader implements IGeometryLoader<MultipartObjModel>, ResourceManagerReloadListener {
     public static MultipartObjLoader INSTANCE = new MultipartObjLoader();
-    public static final ResourceLocation ID = new ResourceLocation(PantographsAndWires.MOD_ID, "multipart_obj");
+    public static final ResourceLocation ID = ResourceLocation.fromNamespaceAndPath(PantographsAndWires.MOD_ID, "multipart_obj");
 
     private final Map<MultipartObjModel.ModelSettings, MultipartObjModel> modelCache = Maps.newConcurrentMap();
     private final Map<ResourceLocation, ObjMaterialLibrary> materialCache = Maps.newConcurrentMap();
@@ -80,7 +80,7 @@ public class MultipartObjLoader implements IGeometryLoader<MultipartObjModel>, R
         }
 
         MultipartObjModel.ModelSettings settings = new MultipartObjModel.ModelSettings(
-            new ResourceLocation(modelLocation),
+            ResourceLocation.parse(modelLocation),
             automaticCulling,
             shadeQuads,
             flipV,
@@ -93,9 +93,9 @@ public class MultipartObjLoader implements IGeometryLoader<MultipartObjModel>, R
         int i = 0;
         for (SubModelSettings subModelSettings : settings.subSettings()) {
             i++;
-            MultipartObjModel subModel = subModelSettings.isJson() ? 
-                readSubModel(new ResourceLocation(subModelSettings.model())) :
-                loadModel(new ModelSettings(new ResourceLocation(subModelSettings.model()), automaticCulling, shadeQuads, flipV, emissiveAmbient, mtlOverride, List.of()))
+            MultipartObjModel subModel = subModelSettings.isJson() ?
+                readSubModel(ResourceLocation.parse(subModelSettings.model())) :
+                loadModel(new ModelSettings(ResourceLocation.parse(subModelSettings.model()), automaticCulling, shadeQuads, flipV, emissiveAmbient, mtlOverride, List.of()))
             ;
             for (ModelObject part : subModel.getParts()) {
                 ModelGroup group = ((ModelGroup)part);

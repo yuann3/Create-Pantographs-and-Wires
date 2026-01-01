@@ -2,7 +2,7 @@ package de.mrjulsen.wires.network;
 
 import java.util.Collection;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import de.mrjulsen.paw.util.Utils;
 import net.minecraft.nbt.CompoundTag;

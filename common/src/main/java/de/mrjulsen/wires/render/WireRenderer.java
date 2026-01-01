@@ -24,7 +24,7 @@ import java.util.Collection;
 import java.util.Set;
 import java.util.function.Function;
 
-import javax.annotation.Nonnull;
+import org.jetbrains.annotations.NotNull;
 
 public class WireRenderer implements ResourceManagerReloadListener {
 
@@ -35,7 +35,7 @@ public class WireRenderer implements ResourceManagerReloadListener {
 	);
 
 	@Override
-	public void onResourceManagerReload(@Nonnull ResourceManager pResourceManager) {
+	public void onResourceManagerReload(@NotNull ResourceManager pResourceManager) {
 		WIRE_TEXTURE.clear();		
 	}
 

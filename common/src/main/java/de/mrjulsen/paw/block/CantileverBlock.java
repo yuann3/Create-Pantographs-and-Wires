@@ -1,6 +1,6 @@
 package de.mrjulsen.paw.block;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import de.mrjulsen.paw.block.abstractions.AbstractCantileverBlock;
 import de.mrjulsen.paw.block.property.EInsulatorType;

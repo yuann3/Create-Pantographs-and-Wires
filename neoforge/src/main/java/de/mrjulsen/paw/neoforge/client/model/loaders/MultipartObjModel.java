@@ -1,4 +1,4 @@
-package de.mrjulsen.paw.forge.client.model.loaders;
+package de.mrjulsen.paw.neoforge.client.model.loaders;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
@@ -20,16 +20,16 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec2;
 import net.minecraft.world.phys.Vec3;
-import net.minecraftforge.client.model.IModelBuilder;
-import net.minecraftforge.client.model.geometry.IGeometryBakingContext;
-import net.minecraftforge.client.model.geometry.SimpleUnbakedGeometry;
-import net.minecraftforge.client.model.geometry.UnbakedGeometryHelper;
-import net.minecraftforge.client.model.obj.ObjLoader;
-import net.minecraftforge.client.model.obj.ObjMaterialLibrary;
-import net.minecraftforge.client.model.obj.ObjTokenizer;
-import net.minecraftforge.client.model.pipeline.QuadBakingVertexConsumer;
-import net.minecraftforge.client.model.renderable.CompositeRenderable;
-import net.minecraftforge.client.textures.UnitTextureAtlasSprite;
+import net.neoforged.neoforge.client.model.IModelBuilder;
+import net.neoforged.neoforge.client.model.geometry.IGeometryBakingContext;
+import net.neoforged.neoforge.client.model.geometry.SimpleUnbakedGeometry;
+import net.neoforged.neoforge.client.model.geometry.UnbakedGeometryHelper;
+import net.neoforged.neoforge.client.model.obj.ObjLoader;
+import net.neoforged.neoforge.client.model.obj.ObjMaterialLibrary;
+import net.neoforged.neoforge.client.model.obj.ObjTokenizer;
+import net.neoforged.neoforge.client.model.pipeline.QuadBakingVertexConsumer;
+import net.neoforged.neoforge.client.model.renderable.CompositeRenderable;
+import net.neoforged.neoforge.client.textures.UnitTextureAtlasSprite;
 import org.apache.commons.lang3.tuple.Pair;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -128,9 +128,9 @@ public class MultipartObjModel extends SimpleUnbakedGeometry<MultipartObjModel> 
         if (materialLibraryOverrideLocation != null) {
             String lib = materialLibraryOverrideLocation;
             if (lib.contains(":"))
-                mtllib = ObjLoader.INSTANCE.loadMaterialLibrary(new ResourceLocation(lib));
+                mtllib = ObjLoader.INSTANCE.loadMaterialLibrary(ResourceLocation.parse(lib));
             else
-                mtllib = ObjLoader.INSTANCE.loadMaterialLibrary(new ResourceLocation(modelDomain, modelPath + lib));
+                mtllib = ObjLoader.INSTANCE.loadMaterialLibrary(ResourceLocation.fromNamespaceAndPath(modelDomain, modelPath + lib));
         }
 
         String[] line;
@@ -143,10 +143,10 @@ public class MultipartObjModel extends SimpleUnbakedGeometry<MultipartObjModel> 
 
                     String lib = line[1];
                     if (lib.contains(":"))
-                        mtllib = ObjLoader.INSTANCE.loadMaterialLibrary(new ResourceLocation(lib));
+                        mtllib = ObjLoader.INSTANCE.loadMaterialLibrary(ResourceLocation.parse(lib));
                     else
                         mtllib = ObjLoader.INSTANCE
-                                .loadMaterialLibrary(new ResourceLocation(modelDomain, modelPath + lib));
+                                .loadMaterialLibrary(ResourceLocation.fromNamespaceAndPath(modelDomain, modelPath + lib));
                     break;
                 }
 
@@ -668,7 +668,7 @@ public class MultipartObjModel extends SimpleUnbakedGeometry<MultipartObjModel> 
 
             ResourceLocation textureLocation = UnbakedGeometryHelper
                     .resolveDirtyMaterial(mat.diffuseColorMap, configuration).texture();
-            ResourceLocation texturePath = new ResourceLocation(textureLocation.getNamespace(),
+            ResourceLocation texturePath = ResourceLocation.fromNamespaceAndPath(textureLocation.getNamespace(),
                     "textures/" + textureLocation.getPath() + ".png");
 
             builder.addMesh(texturePath, quads);
