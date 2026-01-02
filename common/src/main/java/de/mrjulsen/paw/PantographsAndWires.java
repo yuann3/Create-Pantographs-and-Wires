@@ -39,7 +39,7 @@ public final class PantographsAndWires {
     public static void load() {}
 
     public static void init() {
-        GeckoLib.initialize();
+        // GeckoLib 4.x initializes automatically - no explicit call needed
 
         ModNetworkAccessor.init();
         ModWireRegistry.init();
