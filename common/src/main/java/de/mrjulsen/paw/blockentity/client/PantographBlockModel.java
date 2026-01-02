@@ -16,17 +16,17 @@ public class PantographBlockModel extends GeoModel<PantographBlockEntity> {
 
     @Override
     public ResourceLocation getModelResource(PantographBlockEntity animatable) {
-        return new ResourceLocation(PantographsAndWires.MOD_ID, "geo/block/pantograph.geo.json");
+        return ResourceLocation.fromNamespaceAndPath(PantographsAndWires.MOD_ID, "geo/block/pantograph.geo.json");
     }
 
     @Override
     public ResourceLocation getTextureResource(PantographBlockEntity animatable) {
-        return new ResourceLocation(PantographsAndWires.MOD_ID, "textures/block/pantograph.png");
+        return ResourceLocation.fromNamespaceAndPath(PantographsAndWires.MOD_ID, "textures/block/pantograph.png");
     }
 
     @Override
     public ResourceLocation getAnimationResource(PantographBlockEntity animatable) {
-        return new ResourceLocation(PantographsAndWires.MOD_ID, "animations/block/pantograph.animation.json");
+        return ResourceLocation.fromNamespaceAndPath(PantographsAndWires.MOD_ID, "animations/block/pantograph.animation.json");
     }    
 
     @Override

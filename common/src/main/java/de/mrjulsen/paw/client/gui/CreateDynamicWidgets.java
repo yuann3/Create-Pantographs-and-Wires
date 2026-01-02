@@ -161,7 +161,7 @@ public class CreateDynamicWidgets {
     }
 
     public static void renderShadow(Graphics graphics, int x, int y, int w, int h) {
-        renderNineSliced(graphics, x - 5, y - 5, w + 10, h + 10, 0, 0, 11, 11, 5, new ResourceLocation(PantographsAndWires.MOD_ID, "textures/gui/shadow.png"), true);
+        renderNineSliced(graphics, x - 5, y - 5, w + 10, h + 10, 0, 0, 11, 11, 5, ResourceLocation.fromNamespaceAndPath(PantographsAndWires.MOD_ID, "textures/gui/shadow.png"), true);
     }
 
     public static void renderTextHighlighted(Graphics graphics, int x, int y, Font font, Component text, int color) {
@@ -204,10 +204,10 @@ public class CreateDynamicWidgets {
 
     
     public static enum ContainerColor {
-        GRAY(new ResourceLocation(PantographsAndWires.MOD_ID, "textures/gui/container_gray.png")),
-        PURPLE(new ResourceLocation(PantographsAndWires.MOD_ID, "textures/gui/container_purple.png")),
-        BLUE(new ResourceLocation(PantographsAndWires.MOD_ID, "textures/gui/container_blue.png")),
-        GOLD(new ResourceLocation(PantographsAndWires.MOD_ID, "textures/gui/container_gold.png"));
+        GRAY(ResourceLocation.fromNamespaceAndPath(PantographsAndWires.MOD_ID, "textures/gui/container_gray.png")),
+        PURPLE(ResourceLocation.fromNamespaceAndPath(PantographsAndWires.MOD_ID, "textures/gui/container_purple.png")),
+        BLUE(ResourceLocation.fromNamespaceAndPath(PantographsAndWires.MOD_ID, "textures/gui/container_blue.png")),
+        GOLD(ResourceLocation.fromNamespaceAndPath(PantographsAndWires.MOD_ID, "textures/gui/container_gold.png"));
 
         private final ResourceLocation res;
 

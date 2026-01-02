@@ -20,7 +20,7 @@ public final class ModNetworkAccessor {
 
     public static void init() {}
 
-    public static final DataAccessorType<WiresNetworkSyncData, Void, Void> WIRE_CONNECTOR_DATA_TRANSFER = DataAccessorType.register(new ResourceLocation(PantographsAndWires.MOD_ID, "wire_connection_data_transfer"), DataAccessorType.Builder.createEmptyResponse(
+    public static final DataAccessorType<WiresNetworkSyncData, Void, Void> WIRE_CONNECTOR_DATA_TRANSFER = DataAccessorType.register(ResourceLocation.fromNamespaceAndPath(PantographsAndWires.MOD_ID, "wire_connection_data_transfer"), DataAccessorType.Builder.createEmptyResponse(
         (in, nbt) -> { 
             nbt.put(DataAccessorType.DEFAULT_NBT_DATA, in.toNbt());
         }, (nbt) -> {
@@ -33,7 +33,7 @@ public final class ModNetworkAccessor {
         }
     ));
     
-    public static final DataAccessorType<UUID[], Void, Void> DELETE_WIRE_CONNECTION = DataAccessorType.register(new ResourceLocation(PantographsAndWires.MOD_ID, "delete_wire_conection"), DataAccessorType.Builder.createEmptyResponse(
+    public static final DataAccessorType<UUID[], Void, Void> DELETE_WIRE_CONNECTION = DataAccessorType.register(ResourceLocation.fromNamespaceAndPath(PantographsAndWires.MOD_ID, "delete_wire_conection"), DataAccessorType.Builder.createEmptyResponse(
         (in, nbt) -> {
             ListTag list = new ListTag();
             for (int i = 0; i < in.length; i++) {
@@ -49,7 +49,7 @@ public final class ModNetworkAccessor {
         }
     ));
     
-    public static final DataAccessorType<WireChunkLoadingData, Void, Void> WIRE_CONNECTION_CHUNK_LOADING = DataAccessorType.register(new ResourceLocation(PantographsAndWires.MOD_ID, "wire_connection_chunk_loading"), DataAccessorType.Builder.createEmptyResponse(
+    public static final DataAccessorType<WireChunkLoadingData, Void, Void> WIRE_CONNECTION_CHUNK_LOADING = DataAccessorType.register(ResourceLocation.fromNamespaceAndPath(PantographsAndWires.MOD_ID, "wire_connection_chunk_loading"), DataAccessorType.Builder.createEmptyResponse(
         (in, nbt) -> {
             nbt.put(DataAccessorType.DEFAULT_NBT_DATA, in.toNbt());
         }, (nbt) -> {
@@ -61,7 +61,7 @@ public final class ModNetworkAccessor {
     ));
 
     public static record CantileverSettingsData(byte size, ECantileverRegistrationArmType cantileverType, ECantileverInsulatorsPlacement insulatorPlacement) {}
-    public static final DataAccessorType<CantileverSettingsData, Void, Void> UPDATE_CANTILEVER_SETTINGS = DataAccessorType.register(new ResourceLocation(PantographsAndWires.MOD_ID, "update_cantilever_settings"), DataAccessorType.Builder.createEmptyResponse(
+    public static final DataAccessorType<CantileverSettingsData, Void, Void> UPDATE_CANTILEVER_SETTINGS = DataAccessorType.register(ResourceLocation.fromNamespaceAndPath(PantographsAndWires.MOD_ID, "update_cantilever_settings"), DataAccessorType.Builder.createEmptyResponse(
         (in, nbt) -> {
             nbt.putByte("Size", in.size());
             nbt.putInt("Type", in.cantileverType().ordinal());

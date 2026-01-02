@@ -24,9 +24,8 @@ public class WireConnectorBlockEntity extends SyncedBlockEntity implements IBloc
         wasUnloaded = true;
     }
 
-    @Override
-    public void onLoad() {
-        super.onLoad();
+    // In 1.21, onLoad() may not be overridable - called internally
+    public void onLoadInternal() {
         wasUnloaded = false;
     }
 

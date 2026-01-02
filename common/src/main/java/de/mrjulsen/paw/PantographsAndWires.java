@@ -36,10 +36,6 @@ public final class PantographsAndWires {
 		});
 	}
     
-    private static DLNetworkManager cmrNet;
-
-    
-
     public static void load() {}
 
     public static void init() {
@@ -57,15 +53,9 @@ public final class PantographsAndWires {
         if (Platform.getEnvironment() == Env.CLIENT) {
             ModClientEvents.init();
         }
-        
-        cmrNet = new DLNetworkManager(MOD_ID, "paw_network", List.of(
-            // cts
-            // stc
-        ));
-    }
 
-    public static DLNetworkManager net() {
-        return cmrNet;
+        // In DragonLib 2.2.24+, networking uses static methods
+        // DLNetworkManager.registerPackets(MOD_ID, List.of(...), List.of(...));
     }
 
     public static boolean useAdvancedLogging() {

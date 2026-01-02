@@ -17,7 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 
 public class DLCreateSlider extends DLSlider implements ITickable {
 
-    protected static final ResourceLocation TEXTURE = new ResourceLocation("create:textures/gui/value_settings.png");
+    protected static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath("create:textures/gui/value_settings.png");
     protected final Font font = Minecraft.getInstance().font;
 
     protected final Screen parent;

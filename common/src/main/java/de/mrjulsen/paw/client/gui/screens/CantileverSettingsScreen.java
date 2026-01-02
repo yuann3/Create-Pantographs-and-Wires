@@ -34,7 +34,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class CantileverSettingsScreen extends DLScreen {
 
-    private static final ResourceLocation TEXTURE = new ResourceLocation(PantographsAndWires.MOD_ID, "textures/gui/cantilever_settings.png");
+    private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(PantographsAndWires.MOD_ID, "textures/gui/cantilever_settings.png");
     private static final int TEXTURE_WIDTH = 256;
     private static final int TEXTURE_HEIGHT = 256;
     private static final int GUI_WIDTH = 224;

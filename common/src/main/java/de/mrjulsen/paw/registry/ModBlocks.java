@@ -48,7 +48,7 @@ import net.minecraft.world.level.block.Blocks;
 public class ModBlocks {	
 
 	private static TagKey<Block> create(String name) {
-		return TagKey.create(Registries.BLOCK, new ResourceLocation(PantographsAndWires.MOD_ID, name));
+		return TagKey.create(Registries.BLOCK, ResourceLocation.fromNamespaceAndPath(PantographsAndWires.MOD_ID, name));
 	}
 
 	public static final TagKey<Block> TAG_CANTILEVER_CONNECTABLE = create("cantilever_connectable");

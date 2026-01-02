@@ -19,7 +19,7 @@ import net.minecraft.world.phys.HitResult;
 
 public final class ModClientEvents {
 
-    public static final ResourceLocation WIRE_TEXTURE = new ResourceLocation(PantographsAndWires.MOD_ID, "textures/block/wire.png");
+    public static final ResourceLocation WIRE_TEXTURE = ResourceLocation.fromNamespaceAndPath(PantographsAndWires.MOD_ID, "textures/block/wire.png");
 
     private ModClientEvents() {}
 
