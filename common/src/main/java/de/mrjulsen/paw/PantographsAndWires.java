@@ -31,7 +31,7 @@ public final class PantographsAndWires {
 
     static {
 		REGISTRATE.setTooltipModifierFactory(item -> {
-			return new ItemDescription.Modifier(item)
+			return new ItemDescription.Modifier(item, net.createmod.catnip.lang.FontHelper.Palette.STANDARD_CREATE)
 				.andThen(TooltipModifier.mapNull(KineticStats.create(item)));
 		});
 	}
@@ -58,7 +58,7 @@ public final class PantographsAndWires {
             ModClientEvents.init();
         }
         
-        cmrNet = new NetworkManager(MOD_ID, "paw_network", List.of(
+        cmrNet = new DLNetworkManager(MOD_ID, "paw_network", List.of(
             // cts
             // stc
         ));
