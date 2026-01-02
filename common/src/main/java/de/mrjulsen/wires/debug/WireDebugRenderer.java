@@ -78,8 +78,8 @@ public class WireDebugRenderer {
     }
 
     public static void renderDebugLine(PoseStack poseStack, VertexConsumer consumer, Vector3f from, Vector3f to, float r, float g, float b, float a) {
-        Matrix4f matrix4f = poseStack.last().pose();
-        Matrix3f matrix3f = poseStack.last().normal();
+        PoseStack.Pose pose = poseStack.last();
+        Matrix4f matrix4f = pose.pose();
 
         float dx = to.x() - from.x();
         float dy = to.y() - from.y();
@@ -92,7 +92,7 @@ public class WireDebugRenderer {
             dz /= length;
         }
 
-        consumer.vertex(matrix4f, (float) from.x(), (float) from.y(), (float) from.z()).color(r, g, b, a).normal(matrix3f, dx, dy, dz).endVertex();
-        consumer.vertex(matrix4f, (float) to.x(), (float) to.y(), (float) to.z()).color(r, g, b, a).normal(matrix3f, dx, dy, dz).endVertex();
+        consumer.addVertex(matrix4f, (float) from.x(), (float) from.y(), (float) from.z()).setColor(r, g, b, a).setNormal(pose, dx, dy, dz);
+        consumer.addVertex(matrix4f, (float) to.x(), (float) to.y(), (float) to.z()).setColor(r, g, b, a).setNormal(pose, dx, dy, dz);
     }
 }
